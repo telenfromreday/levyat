@@ -1,6 +1,6 @@
 const { route, send, readBody, HttpError } = require("../lib/http");
 const { requireUser, ensureOrg } = require("../lib/auth");
-const { requireSubscription } = require("../lib/gate");
+const { requireSaveAllowance } = require("../lib/gate");
 const { cleanRows, cleanReceipts } = require("../lib/validate");
 const { summarise } = require("../lib/analysis");
 const { admin } = require("../lib/db");
@@ -52,7 +52,7 @@ module.exports = route(["GET", "POST", "DELETE"], async (req, res) => {
     return send(res, 200, { deleted: true });
   }
 
-  await requireSubscription(org);
+  await requireSaveAllowance(org);
   const body = await readBody(req);
   const rows = cleanRows(body.rows);
   const receipts = cleanReceipts(body.receipts);
